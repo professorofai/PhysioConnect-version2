@@ -12,7 +12,6 @@ import {
   CheckCircle2,
   TrendingUp,
   TrendingDown,
-  UserCheck,
   Download,
   CalendarPlus,
   PlayCircle,
@@ -334,9 +333,9 @@ function DashboardPage() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Welcome Header */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-6 sm:p-8 border border-primary/20 shadow-sm">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-6 pr-4 sm:py-8 sm:pl-8 sm:pr-4 border border-primary/20 shadow-sm">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start sm:items-center gap-4">
+            <div className="flex items-start sm:items-center gap-4 min-w-0">
               <PatientAvatar
                 user={authUser}
                 gender={gender}
@@ -346,23 +345,8 @@ function DashboardPage() {
                 size="lg"
                 className="ring-4 ring-background shadow-md shrink-0"
               />
-              <div>
-                <div className="flex items-center gap-2">
-                  <Badge
-                    variant="outline"
-                    className="border-primary/40 bg-background/80 text-primary font-semibold"
-                  >
-                    <UserCheck className="mr-1 h-3 w-3" /> Verified Patient
-                  </Badge>
-                  <span className="text-xs text-muted-foreground">
-                    {preferCartoon
-                      ? "Cartoon Avatar"
-                      : avatarUrl
-                        ? "Google Account Photo"
-                        : "Cartoon Avatar"}
-                  </span>
-                </div>
-                <h1 className="mt-1 font-display text-2xl font-bold tracking-tight sm:text-3xl text-foreground">
+              <div className="min-w-0">
+                <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl text-foreground">
                   Welcome back, {userName}!
                 </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -372,7 +356,7 @@ function DashboardPage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap sm:flex-nowrap shrink-0 gap-2.5 sm:justify-end">
               <Button asChild className="bg-gradient-hero shadow-elegant">
                 <Link to="/questionnaire">
                   <PlusCircle className="mr-1.5 h-4 w-4" /> Start Assessment
