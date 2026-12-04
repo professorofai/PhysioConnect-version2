@@ -123,6 +123,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const refreshProfile = useCallback(async () => {
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      setUser(null);
+      await extractUserInfo(null);
+      return;
+    }
     const { data } = await supabase.auth.getUser();
     setUser(data.user);
     await extractUserInfo(data.user);
@@ -133,10 +139,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     void (async () => {
       try {
-        const { data } = await supabase.auth.getUser();
+        const { data: sessionData } = await supabase.auth.getSession();
         if (!alive) return;
-        setUser(data.user);
-        await extractUserInfo(data.user);
+        if (!sessionData.session) {
+          setUser(null);
+          await extractUserInfo(null);
+          return;
+        }
+        const activeUser = sessionData.session.user;
+        setUser(activeUser);
+        await extractUserInfo(activeUser);
       } finally {
         if (alive) setLoading(false);
       }

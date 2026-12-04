@@ -51,6 +51,9 @@ function AuthCallback() {
         let user = sessionData.session?.user;
 
         if (!user) {
+          if (!sessionData.session) {
+            throw new Error("No authenticated session found.");
+          }
           const { data: userData, error: userError } = await supabase.auth.getUser();
           if (userError || !userData?.user) {
             throw userError || new Error("No authenticated session found.");

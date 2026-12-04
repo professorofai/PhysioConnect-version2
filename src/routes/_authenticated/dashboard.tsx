@@ -50,6 +50,7 @@ type Assessment = Database["public"]["Tables"]["assessment_submissions"]["Row"];
 type Booking = Database["public"]["Tables"]["bookings"]["Row"];
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Patient Dashboard — PhysioConnect" },

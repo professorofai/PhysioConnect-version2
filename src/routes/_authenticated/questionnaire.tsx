@@ -16,6 +16,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { FemaleCartoonAvatar, MaleCartoonAvatar, NeutralCartoonAvatar } from "@/components/patient-avatar";
 
 export const Route = createFileRoute("/_authenticated/questionnaire")({
+  ssr: false,
   head: () => ({
     meta: [
       { title: "Assessment — Physio Connect" },
@@ -37,10 +38,10 @@ function Questionnaire() {
   const [done, setDone] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
-    name: typeof user.user_metadata?.full_name === "string" ? user.user_metadata.full_name : user.email?.split("@")[0] ?? "",
+    name: typeof user?.user_metadata?.full_name === "string" ? user.user_metadata.full_name : user?.email?.split("@")[0] ?? "",
     age: "",
     gender:
-      (typeof user.user_metadata?.gender === "string" && user.user_metadata.gender) ||
+      (typeof user?.user_metadata?.gender === "string" && user.user_metadata.gender) ||
       (typeof window !== "undefined" ? localStorage.getItem("physio_patient_gender") : null) ||
       "female",
     area: "Lower back",
