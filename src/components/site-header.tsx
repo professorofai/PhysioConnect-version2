@@ -15,7 +15,12 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import physioLogo from "@/assets/Physio.png";
 import { usePatientAuth } from "@/lib/auth-context";
-import { PatientAvatar, FemaleCartoonAvatar, MaleCartoonAvatar, NeutralCartoonAvatar } from "@/components/patient-avatar";
+import {
+  PatientAvatar,
+  FemaleCartoonAvatar,
+  MaleCartoonAvatar,
+  NeutralCartoonAvatar,
+} from "@/components/patient-avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -49,9 +54,7 @@ export function SiteHeader() {
     signOut,
   } = usePatientAuth();
 
-  const navLinks = user
-    ? [...baseNav, { to: "/dashboard", label: "Dashboard" }]
-    : baseNav;
+  const navLinks = user ? [...baseNav, { to: "/dashboard", label: "Dashboard" }] : baseNav;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-lg">
@@ -59,7 +62,11 @@ export function SiteHeader() {
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
           <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl shadow-elegant ring-1 ring-primary/20">
-            <img src={physioLogo} alt="Physio Connect Logo" className="h-full w-full object-cover" />
+            <img
+              src={physioLogo}
+              alt="Physio Connect Logo"
+              className="h-full w-full object-cover"
+            />
           </div>
           <span className="font-display text-lg font-bold tracking-tight text-foreground">
             Physio Connect
@@ -69,8 +76,7 @@ export function SiteHeader() {
         {/* Center Navigation */}
         <nav className="hidden items-center gap-1 md:flex">
           {navLinks.map((item) => {
-            const active =
-              item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+            const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
             return (
               <Link
                 key={item.to}
@@ -94,31 +100,23 @@ export function SiteHeader() {
             <div className="h-9 w-28 animate-pulse rounded-lg bg-muted" />
           ) : user ? (
             <div className="flex items-center gap-3">
-              <Button asChild size="sm" variant="outline" className="hidden lg:inline-flex border-primary/30 text-primary hover:bg-primary/10">
-                <Link to="/questionnaire">
-                  <PlusCircle className="mr-1.5 h-3.5 w-3.5" /> Assessment
-                </Link>
-              </Button>
-
               {/* Patient Avatar & Profile Dropdown */}
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
-                    size="sm"
-                    className="flex items-center gap-2 rounded-full border border-border/80 bg-background/50 pl-1 pr-2.5 py-1 hover:bg-muted/80 shadow-xs"
+                    size="icon"
+                    aria-label="Open profile menu"
+                    className="h-9 w-9 rounded-full border border-border/80 bg-background/50 p-0 hover:bg-muted/80 shadow-xs overflow-hidden"
                   >
                     <PatientAvatar
                       user={user}
                       gender={gender}
                       avatarUrl={avatarUrl}
                       forceCartoon={preferCartoon}
-                      size="xs"
+                      size="sm"
+                      className="h-full w-full ring-0"
                     />
-                    <span className="max-w-[100px] truncate text-xs font-semibold text-foreground">
-                      {displayName}
-                    </span>
-                    <ChevronDown className="h-3 w-3 text-muted-foreground" />
                   </Button>
                 </DropdownMenuTrigger>
 
@@ -135,7 +133,10 @@ export function SiteHeader() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <p className="truncate text-sm font-bold text-foreground">{displayName}</p>
-                        <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 border-primary/40 text-primary">
+                        <Badge
+                          variant="outline"
+                          className="text-[10px] px-1.5 py-0 h-4 border-primary/40 text-primary"
+                        >
                           <UserCheck className="mr-0.5 h-2.5 w-2.5" /> Patient
                         </Badge>
                       </div>
@@ -222,7 +223,9 @@ export function SiteHeader() {
                     {/* Google Photo toggle if user has one */}
                     {avatarUrl && (
                       <div className="mt-2.5 pt-2 border-t border-border/50 flex items-center justify-between text-xs">
-                        <span className="text-muted-foreground text-[11px]">Use Gmail profile photo</span>
+                        <span className="text-muted-foreground text-[11px]">
+                          Use Gmail profile photo
+                        </span>
                         <button
                           type="button"
                           onClick={() => setPreferCartoon(!preferCartoon)}
@@ -269,7 +272,12 @@ export function SiteHeader() {
             </div>
           ) : (
             <div className="flex items-center gap-2.5">
-              <Button asChild variant="ghost" size="sm" className="font-semibold text-muted-foreground hover:text-foreground">
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="font-semibold text-muted-foreground hover:text-foreground"
+              >
                 <Link to="/auth">
                   <LogIn className="mr-1.5 h-4 w-4" /> Sign In
                 </Link>
@@ -379,8 +387,7 @@ export function SiteHeader() {
           {/* Navigation links */}
           <nav className="flex flex-col gap-1">
             {navLinks.map((item) => {
-              const active =
-                item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
+              const active = item.to === "/" ? pathname === "/" : pathname.startsWith(item.to);
               return (
                 <Link
                   key={item.to}

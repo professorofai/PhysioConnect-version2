@@ -59,7 +59,7 @@ function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): { next?: string } => ({
     next: typeof search?.next === "string" ? search.next : undefined,
   }),
   head: () => ({
@@ -84,7 +84,7 @@ export const Route = createFileRoute("/auth")({
         </div>
         <h1 className="font-display text-2xl font-bold">Sign In Error</h1>
         <p className="text-sm text-muted-foreground">
-          {error?.message || "There was a problem loading the sign in page."}
+          {error instanceof Error ? error.message : "There was a problem loading the sign in page."}
         </p>
         <div className="flex justify-center gap-3 pt-2">
           <Button onClick={() => reset()} variant="outline">
@@ -156,8 +156,7 @@ function AuthPage() {
   }, [destination]);
 
 
-  const submitEmail = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const sendOtpCode = async () => {
     if (!email.trim()) return;
     setBusy(true);
     try {
@@ -175,14 +174,20 @@ function AuthPage() {
       toast.success("Verification code sent", {
         description: `We sent a 6-digit code to ${email.trim()}.`,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Supabase OTP send error:", err);
       toast.error("Could not send code", {
-        description: err?.message || "Please check your email and try again.",
+        description:
+          err instanceof Error ? err.message : "Please check your email and try again.",
       });
     } finally {
       setBusy(false);
     }
+  };
+
+  const submitEmail = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    await sendOtpCode();
   };
 
   const handleDirectGoogleEmailSignIn = async (targetEmail: string) => {
@@ -206,10 +211,11 @@ function AuthPage() {
       toast.success("Verification code sent to your Google mail ID", {
         description: `Enter the 6-digit code sent to ${clean}.`,
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Direct Google sign-in OTP error:", err);
       toast.error("Could not send verification code", {
-        description: err?.message || "Please verify your email and try again.",
+        description:
+          err instanceof Error ? err.message : "Please verify your email and try again.",
       });
     } finally {
       setBusy(false);
@@ -240,10 +246,11 @@ function AuthPage() {
       if (error) throw error;
       if (!data?.user) throw new Error("Unable to verify your account.");
       await finishSignIn(data.user);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("verifyOtp error:", err);
       toast.error("Invalid code", {
-        description: err?.message || "The code you entered is incorrect or has expired.",
+        description:
+          err instanceof Error ? err.message : "The code you entered is incorrect or has expired.",
       });
     } finally {
       setBusy(false);
@@ -279,15 +286,16 @@ function AuthPage() {
 
       if (error) throw error;
       // Note: In browser, Supabase redirects window automatically to Google login
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (typeof window !== "undefined") {
         sessionStorage.removeItem("patient-auth-next");
       }
       setGoogleBusy(false);
       console.error("Google sign-in error:", err);
 
-      const msg = err?.message || "";
-      if (msg.includes("provider is not enabled") || err?.code === "validation_failed") {
+      const errObj = err as { message?: string; code?: string } | null;
+      const msg = errObj?.message || "";
+      if (msg.includes("provider is not enabled") || errObj?.code === "validation_failed") {
         setGoogleDirectEmail(email || "");
         setShowGoogleModal(true);
         toast.info("Google OAuth provider setup required", {
@@ -574,7 +582,7 @@ function AuthPage() {
                   <span className="text-muted-foreground">Didn't receive the code?</span>
                   <button
                     type="button"
-                    onClick={(e) => void submitEmail(e as any)}
+                    onClick={() => void sendOtpCode()}
                     disabled={busy}
                     className="font-semibold text-primary hover:underline disabled:opacity-50 cursor-pointer"
                   >
